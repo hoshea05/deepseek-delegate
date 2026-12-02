@@ -46,7 +46,7 @@ This creates two symlinks and one data directory, and nothing else (it does not 
 |---|---|
 | `~/.claude/skills/deepseek-delegate` | Symlink to `skill/` (`SKILL.md` and `ds.py`) |
 | `~/.claude/commands/ds.md` | Symlink to the `/ds` command |
-| `~/.claude/deepseek-delegate/` | `config.json`, `usage.jsonl`, `runs/`, `worktrees/` |
+| `~/.claude/deepseek-delegate/` | `config.json`, `preferences.md` (after setup), `usage.jsonl`, `runs/`, `worktrees/` |
 
 To update: `git -C ~/.deepseek-delegate pull`. Keep the folder where it is; the links point to it.
 
@@ -82,7 +82,9 @@ What DeepSeek can and cannot do:
 
 ## Configure
 
-Edit `~/.claude/deepseek-delegate/config.json`:
+**Your preferences.** Claude asks for them during setup, or the first time you use the skill, and saves them to `~/.claude/deepseek-delegate/preferences.md`. They cover things like when to delegate, which work to send, and how to report. Change them any time by editing the file or telling Claude. They stay on your machine, and updates never overwrite them. See [preferences.example.md](preferences.example.md).
+
+**Settings.** Edit `~/.claude/deepseek-delegate/config.json`:
 
 | Key | Default | Meaning |
 |---|---|---|

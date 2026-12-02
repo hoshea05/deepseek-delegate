@@ -5,3 +5,6 @@ __pycache__/
 config.json
 usage.jsonl
 .DS_Store
+preferences.md
+CLAUDE.local.md
+private/

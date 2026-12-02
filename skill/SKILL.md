@@ -9,6 +9,20 @@ You are the lead engineer. DeepSeek is a cheaper worker. You plan, write the spe
 
 Tool: `python3 ~/.claude/skills/deepseek-delegate/ds.py <command>`. Below, `ds` means that full command.
 
+## User preferences
+Before the first delegation in a session, read `~/.claude/deepseek-delegate/preferences.md` and follow it. It overrides this skill's routing and reporting defaults, but never: the on/off switch, `auto_delegate`, `blocked_paths`, budget and retry limits, your own review and security pass, or the rule that nothing is committed.
+
+If the file does not exist, set it up once:
+1. Ask the user (AskUserQuestion, or a numbered list in chat) about: when to delegate, the model, the budget per run, and folders to block. Put the default first and invite any other preference.
+2. Save the answers. Preferences go in `preferences.md`, using `preferences.example.md` in the source repository as the layout if you can find it. Settings (`auto_delegate`, `default_model`, `max_cost_per_run`, `max_retries`, `blocked_paths`) go in `config.json` in the same folder. Show what you saved.
+3. If the user skips it, save the defaults so they are not asked again. Then continue with the task.
+
+If the file exists but you cannot read it, ask the user for read access; do not treat it as missing and never overwrite it.
+
+If no one can answer (for example, a non-interactive run), use the defaults for now and save nothing.
+
+When the user states a lasting preference later, offer to save it there. Never write preferences or anything else personal into the skill's own files, because they may be a public git repository.
+
 ## 0. When to delegate
 
 **Trigger.** Check `ds status` once per session before your first delegation.
