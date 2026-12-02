@@ -9,18 +9,6 @@ You are the lead engineer. DeepSeek is a cheaper worker. You plan, write the spe
 
 Tool: `python3 ~/.claude/skills/deepseek-delegate/ds.py <command>`. Below, `ds` means that full command.
 
-## Owner's standing preference (set 2026-12-02)
-The owner pays per Claude usage and wants DeepSeek to do most of the work, with Claude screening and reviewing. `auto_delegate` is on, but **screen every task first** (cheaply: file names, `wc -l`, what you already know), then route:
-- **Do it yourself:** edits under ~20 lines in 1–2 files you already know; security; release decisions; anything needing this conversation's context that won't fit a spec; evidence only you can see (screenshots, video frames, device logs).
-- **`ds analyze` (flash):** reading code to locate a bug or survey call sites. Hand it your evidence summary; read only the `path:line` you will act on.
-- **`ds run` (flash):** multi-file implementation, tests, mechanical refactors, with `--test-cmd` set to the project's build/check so it iterates itself.
-- **`--model pro`:** only after flash failed once on the same task. First tell the owner why and the expected cost (about 8× flash, measured 2026-12-02: 0.42 vs 0.05 CNY).
-- **Second opinion:** a different flash run whose job is to attack the conclusion, not pro.
-- **Several flash workers:** independent small tasks that touch different files can run in parallel; keep each small enough to finish within the turn limit (three big ones hit max_turns on 2026-12-02).
-- **Checks first:** where a script can test the result, Claude writes the check before the run and the test command compares it with a locked copy; DeepSeek may not edit it, and must stop and say so if it looks wrong. Compile and run the check's own logic mentally first: wrong checks waste runs.
-- **Review cheaply:** diffstat plus the printed diff (capped at 150 lines); open the patch only where you must judge. One verification build yourself; release scripts run the full checks.
-- Keep replies to the owner short; report what DeepSeek did and its cost line.
-
 ## 0. When to delegate
 
 **Trigger.** Check `ds status` once per session before your first delegation.
@@ -84,7 +72,7 @@ ds analyze --task-file /tmp/ds-q-<slug>.md                                      
 
 - Write mode works in a throwaway worktree that copies your current files, including uncommitted and untracked ones. The user's working tree is not touched until `accept`.
 - `--test-cmd` is optional. DeepSeek can only run that exact command, inside the worktree, with secret-looking environment variables removed. Prefer a fast, scoped command (`pytest tests/test_items.py -q`, `npm test -- items`). Note that running tests executes code DeepSeek wrote.
-- `--model pro` only after flash failed once; tell the owner first. Default is flash.
+- `--model pro` only after flash failed once; tell the user first. Default is flash.
 - Runs usually take 1–5 minutes. For long tasks, use Bash `run_in_background` and keep doing other planning work.
 - `analyze` output is the answer itself; treat it as leads to check, not facts. Spot-check any claim you act on (open the cited `path:line`).
 
