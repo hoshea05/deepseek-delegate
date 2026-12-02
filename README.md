@@ -2,6 +2,56 @@
 
 Claude Code leads, DeepSeek works. Claude splits the task, writes a spec, reviews the result, and accepts or rejects it. DeepSeek reads and writes code inside a throwaway git worktree and returns a short summary plus a diff. Nothing reaches your working tree until Claude accepts, and nothing is ever committed.
 
+## Install
+
+Both ways give you the same setup.
+
+**Recommended: let Claude Code do it.** Paste this into Claude Code:
+
+```text
+Install https://github.com/hoshea05/deepseek-delegate for me.
+Clone it to ~/.deepseek-delegate (if it already exists, stop and tell me).
+Read install.sh and AGENT_INSTALL.md, tell me in a few lines what
+will change on my machine, wait for my OK, then follow AGENT_INSTALL.md.
+Never ask me to paste my API key in chat.
+```
+
+**Or use the command line:**
+
+```zsh
+git clone https://github.com/hoshea05/deepseek-delegate.git ~/.deepseek-delegate && \
+~/.deepseek-delegate/install.sh
+```
+
+**Then add your API key** in your own terminal. It asks for the key without showing it:
+
+```zsh
+security add-generic-password -a "$USER" -s deepseek-api-key -w
+```
+
+`ds.py` uses `DEEPSEEK_API_KEY` if it is set, otherwise this Keychain entry. Restart Claude Code and try `/ds analyze summarize this repository`.
+
+### Requirements
+
+- macOS (Linux works if you use an environment variable for the key)
+- Python 3.9 or later, git 2.20 or later
+- Claude Code
+- A DeepSeek API key with a positive balance ([platform.deepseek.com](https://platform.deepseek.com))
+
+### What gets installed
+
+This creates two symlinks and one data directory, and nothing else (it does not touch shell files or Claude settings):
+
+| Path | What it is |
+|---|---|
+| `~/.claude/skills/deepseek-delegate` | Symlink to `skill/` (`SKILL.md` and `ds.py`) |
+| `~/.claude/commands/ds.md` | Symlink to the `/ds` command |
+| `~/.claude/deepseek-delegate/` | `config.json`, `usage.jsonl`, `runs/`, `worktrees/` |
+
+To update: `git -C ~/.deepseek-delegate pull`. Keep the folder where it is; the links point to it.
+
+## Features
+
 - One Python file, standard library only. No MCP server, no pip install.
 - Two modes: `run` (write, isolated worktree) and `analyze` (read-only).
 - Review loop: accept, retry with feedback (configurable limit), or discard.
@@ -29,52 +79,6 @@ What DeepSeek can and cannot do:
 - In write mode it can run one command: the `--test-cmd` Claude chose. That command runs with environment variables whose names look like secrets (`*KEY*`, `*TOKEN*`, `*SECRET*`, ...) removed, and with a timeout.
 - Its tools give it no shell, network or git access. **Tests are the exception:** they run code DeepSeek wrote, with your user permissions. That code could use the network and read your files or Keychain, including the API key. This is not a sandbox. Leave out `--test-cmd` to stop DeepSeek from running tests, and review the diff before running them yourself.
 - Files it reads are sent to the DeepSeek API. Put private or work folders in `blocked_paths`.
-
-## Requirements
-
-- macOS (Linux works if you use an environment variable for the key)
-- Python 3.9 or later, git 2.20 or later
-- Claude Code
-- A DeepSeek API key with a positive balance ([platform.deepseek.com](https://platform.deepseek.com))
-
-## Install
-
-Choose either option; both give you the same setup.
-
-**Option A: one command**
-
-```zsh
-git clone https://github.com/hoshea05/deepseek-delegate.git ~/.deepseek-delegate && ~/.deepseek-delegate/install.sh
-```
-
-**Option B: let Claude Code do it.** Paste this into Claude Code:
-
-```text
-Install https://github.com/hoshea05/deepseek-delegate for me. Clone it to ~/.deepseek-delegate
-(if it already exists, stop and tell me). Read install.sh and AGENT_INSTALL.md, tell me in a few
-lines what will change on my machine, wait for my OK, then follow AGENT_INSTALL.md.
-Never ask me to paste my API key in chat.
-```
-
-**Then add your API key** in your own terminal. It asks for the key without showing it:
-
-```zsh
-security add-generic-password -a "$USER" -s deepseek-api-key -w
-```
-
-`ds.py` uses `DEEPSEEK_API_KEY` if it is set, otherwise this Keychain entry. Restart Claude Code and try `/ds analyze summarize this repository`.
-
-### What gets installed
-
-This creates two symlinks and one data directory, and nothing else (it does not touch shell files or Claude settings):
-
-| Path | What it is |
-|---|---|
-| `~/.claude/skills/deepseek-delegate` | Symlink to `skill/` (`SKILL.md` and `ds.py`) |
-| `~/.claude/commands/ds.md` | Symlink to the `/ds` command |
-| `~/.claude/deepseek-delegate/` | `config.json`, `usage.jsonl`, `runs/`, `worktrees/` |
-
-To update: `git -C ~/.deepseek-delegate pull`. Keep the folder where it is; the links point to it.
 
 ## Configure
 
