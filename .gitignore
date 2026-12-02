@@ -1,0 +1,7 @@
+runs/
+worktrees/
+__pycache__/
+*.pyc
+config.json
+usage.jsonl
+.DS_Store

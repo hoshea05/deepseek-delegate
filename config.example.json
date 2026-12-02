@@ -1,0 +1,26 @@
+{
+  "_comment": "Copied to ~/.claude/deepseek-delegate/config.json on install. Keys starting with _ are ignored.",
+  "enabled": true,
+  "auto_delegate": false,
+  "base_url": "https://api.deepseek.com",
+  "models": { "flash": "deepseek-flash", "pro": "deepseek-v4-pro" },
+  "default_model": "flash",
+  "reasoning_effort": "high",
+  "_reasoning_effort_options": ["none", "low", "high", "max"],
+  "max_turns": 40,
+  "max_retries": 2,
+  "max_cost_per_run": 0.5,
+  "currency": "USD",
+  "_prices_note": "Peak prices per 1M tokens from https://api-docs.deepseek.com/quick_start/pricing (checked 2026-12-01). If your account is billed in CNY, change the currency, the prices and max_cost_per_run.",
+  "prices_peak_per_1m": {
+    "deepseek-flash":  { "cache_hit": 0.006, "cache_miss": 0.30, "output": 1.20 },
+    "deepseek-v4-pro": { "cache_hit": 0.044, "cache_miss": 1.32, "output": 3.96 }
+  },
+  "offpeak_multiplier": 0.5,
+  "_peak_note": "Peak = Mon-Fri 09-12 and 14-18 Beijing time = 01-04 and 06-10 UTC. Chinese public holidays are not modeled, so estimates may run high.",
+  "peak_hours_utc": [[1, 4], [6, 10]],
+  "blocked_paths": [],
+  "test_timeout_sec": 300,
+  "max_diff_lines": 400,
+  "request_timeout_sec": 600
+}
